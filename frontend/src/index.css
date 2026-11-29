@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  [data-theme='dark'] {
+    --bg-canvas: 8 12 20;
+    --bg-panel: 14 21 35;
+    --bg-elevated: 21 31 49;
+    --bg-hover: 28 41 64;
+    --border-subtle: 30 43 66;
+    --border-strong: 48 68 102;
+    --ink-primary: 241 245 249;
+    --ink-secondary: 158 175 198;
+    --ink-muted: 100 116 139;
+    --signal-cyan: 34 211 238;
+    --signal-blue: 59 130 246;
+    --signal-emerald: 16 185 129;
+    --signal-amber: 245 158 11;
+    --signal-rose: 244 63 94;
+    --shadow-card: 0 1px 2px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    --shadow-elevated: 0 8px 24px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --shadow-drawer: -12px 0 40px rgba(2, 6, 23, 0.72);
+    color-scheme: dark;
+  }
+
+  [data-theme='light'] {
+    --bg-canvas: 243 246 250;
+    --bg-panel: 255 255 255;
+    --bg-elevated: 237 242 248;
+    --bg-hover: 226 234 244;
+    --border-subtle: 217 226 236;
+    --border-strong: 186 200 216;
+    --ink-primary: 15 23 42;
+    --ink-secondary: 71 85 105;
+    --ink-muted: 100 116 139;
+    --signal-cyan: 8 145 178;
+    --signal-blue: 37 99 235;
+    --signal-emerald: 5 150 105;
+    --signal-amber: 217 119 6;
+    --signal-rose: 225 29 72;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+    --shadow-elevated: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    --shadow-drawer: -12px 0 36px rgba(15, 23, 42, 0.14);
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background-color: rgb(var(--bg-canvas));
+    color: rgb(var(--ink-primary));
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid background for telemetry surfaces */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgb(var(--border-subtle) / 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border-subtle) / 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom precision scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg-canvas));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border-strong));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--ink-muted));
+}
